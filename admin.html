@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="theme-color" content="#050811" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2338bdf8%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z%27/%3E%3C/svg%3E" />
+<title>Cloudy Admin — Control Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/icons.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<!-- Ambient Background Glows -->
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="ambient-orb orb-3"></div>
+
+<!-- Toast Notification Container -->
+<div id="toast"></div>
+
+<!-- 1. MÀN HÌNH KHỞI ĐỘNG (BOOT) -->
+<main id="v-boot" class="min-h-screen flex items-center justify-center p-4">
+  <div class="glass-panel p-10 text-center fade-up max-w-sm w-full">
+    <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-cyan-500/25 animate-bounce text-white" style="background:var(--g)"><i data-ic="cloud" class="w-8 h-8"></i></div>
+    <h2 class="mt-5 font-bold text-base tracking-tight">Cloudy Control Center</h2>
+    <p class="text-xs text-[var(--muted)] mt-1.5">Đang xác thực phiên làm việc Firebase...</p>
+    <div class="mt-5 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+      <div class="h-full w-1/2 rounded-full animate-pulse" style="background:var(--g)"></div>
+    </div>
+  </div>
+</main>
+
+<!-- 2. MÀN HÌNH CHƯA CẤU HÌNH FIREBASE -->
+<main id="v-nocfg" class="hidden min-h-screen flex items-center justify-center p-4">
+  <div class="glass-panel p-8 max-w-lg fade-up space-y-4">
+    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400"><i data-ic="zap" class="w-6 h-6"></i></div>
+    <h1 class="text-2xl font-extrabold tracking-tight">Chưa kết nối <span class="tg">Firebase</span></h1>
+    <p class="text-sm text-[var(--muted)] leading-relaxed">
+      Mở file <span class="mono text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded">js/firebase-config.js</span>, dán thông tin cấu hình Firebase của bạn vào (xem <b>HUONG-DAN.md</b>), sau đó tải lại trang và đăng nhập bằng nút <b>Login</b> trên trang chủ.
+    </p>
+    <div class="pt-2"><a href="index.html" class="btn inline-flex items-center gap-2">← Quay về trang chủ</a></div>
+  </div>
+</main>
+
+<!-- 3. GIAO DIỆN QUẢN TRỊ CHÍNH (DASHBOARD APP) -->
+<div id="v-app" class="hidden min-h-screen flex">
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-[61] lg:z-30 h-[100dvh] lg:h-screen w-[272px] max-w-[86vw] shrink-0 glass-sidebar flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0">
+    <div class="p-5 flex items-center justify-between border-b border-[var(--border)]" style="padding-top:max(1.25rem,env(safe-area-inset-top))">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shadow-lg shadow-cyan-500/20 shrink-0 text-white" style="background:var(--g)"><i data-ic="cloud" class="w-5 h-5"></i></div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm tracking-tight flex items-center gap-1.5">Cloudy Admin <span class="text-[9px] mono uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">PRO</span></div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">Portfolio &amp; CRM</div>
+        </div>
+      </div>
+      <button id="b-close-sidebar" type="button" class="lg:hidden btn2 !p-1.5" aria-label="Đóng menu"><i data-ic="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="nav-cap">Tổng quan</div>
+      <button id="tab-overview" type="button" data-tab="overview" class="nav-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all">
+        <span class="flex items-center gap-2.5"><span class="nav-ico"><i data-ic="grid" class="w-[18px] h-[18px]"></i></span><span>Bảng điều khiển</span></span>
+      </button>
+
+      <div class="nav-cap">Quản lý hệ thống</div>
+      <button id="tab-projects" type="button" data-tab="projects" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all">
+        <span class="flex items-center gap-2.5"><span class="nav-ico"><i data-ic="folder" class="w-[18px] h-[18px]"></i></span><span>Dự án Portfolio</span></span>
+        <span id="nav-proj-cnt" class="mono text-[10px] px-2 py-0.5 rounded-md bg-white/10">0</span>
+      </button>
+      <button id="tab-inquiries" type="button" data-tab="inquiries" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all">
+        <span class="flex items-center gap-2.5"><span class="nav-ico"><i data-ic="inbox" class="w-[18px] h-[18px]"></i></span><span>Liên hệ &amp; Báo giá</span></span>
+        <span id="inq-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white shadow-sm shadow-rose-500/50 animate-pulse">0</span>
+      </button>
+
+      <div class="nav-cap">Truy cập nhanh</div>
+      <a href="index.html" target="_blank" rel="noopener" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all">
+        <span class="flex items-center gap-2.5"><span class="nav-ico"><i data-ic="globe" class="w-[18px] h-[18px]"></i></span><span>Website — Landing Page</span></span><span class="opacity-60"><i data-ic="out" class="w-3.5 h-3.5"></i></span>
+      </a>
+      <a href="index.html#dashboard" target="_blank" rel="noopener" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all">
+        <span class="flex items-center gap-2.5"><span class="nav-ico"><i data-ic="monitor" class="w-[18px] h-[18px]"></i></span><span>Website — Dashboard</span></span><span class="opacity-60"><i data-ic="out" class="w-3.5 h-3.5"></i></span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[var(--border)] space-y-3" style="padding-bottom:max(1rem,env(safe-area-inset-bottom))">
+      <div class="rounded-xl p-3 bg-white/[0.03] border border-[var(--border)]">
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-[11px] font-semibold">Firebase Connected</span></div>
+        <div id="mode" class="mono text-[10px] text-[var(--muted)] mt-1 truncate"></div>
+      </div>
+      <button id="b-out" type="button" class="w-full btn2 flex items-center justify-center gap-2 hover:!border-rose-500/50 hover:!text-rose-300 hover:!bg-rose-500/10"><i data-ic="power" class="w-4 h-4"></i><span>Đăng xuất hệ thống</span></button>
+    </div>
+  </aside>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="sticky top-0 z-30 glass-topbar border-b border-[var(--border)]" style="padding-top:env(safe-area-inset-top)">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button id="b-open-sidebar" type="button" class="lg:hidden btn2 !p-2 shrink-0" aria-label="Mở menu"><i data-ic="menu" class="w-[18px] h-[18px]"></i></button>
+          <div class="min-w-0">
+            <h1 id="page-title" class="font-extrabold text-sm sm:text-base tracking-tight truncate">Bảng điều khiển</h1>
+            <p id="page-sub" class="hidden sm:block text-[11px] text-[var(--muted)] truncate">Đồng bộ thời gian thực với Firestore Database</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <span id="sync" class="mono text-[11px] px-2.5 py-1 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">● Đã đồng bộ</span>
+          <button id="b-refresh" type="button" class="btn2 icon hidden sm:inline-flex" title="Làm mới dữ liệu"><i data-ic="refresh" class="w-4 h-4"></i></button>
+          <button id="b-theme" type="button" class="btn2 icon" title="Đổi giao diện Sáng / Tối"><i data-ic="sun" class="w-4 h-4"></i></button>
+          <button id="b-add" type="button" class="btn hidden sm:inline-flex items-center gap-1.5"><i data-ic="plus" class="w-4 h-4"></i><span>Thêm dự án</span></button>
+          <div id="user-chip" class="max-md:!hidden md:flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-white/[0.04] border border-[var(--border)]">
+            <span id="user-ava" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white" style="background:var(--g)">A</span>
+            <span id="user-name" class="text-xs font-semibold max-w-[110px] truncate">Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 pb-28 lg:pb-8 space-y-5">
+
+      <!-- ================= TỔNG QUAN ================= -->
+      <section id="sec-overview" class="space-y-4 sm:space-y-5">
+        <div class="hero-card fade-up p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="relative z-10 min-w-0">
+            <div class="mono text-[11px] text-cyan-400 uppercase tracking-widest" id="ov-date">—</div>
+            <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mt-1.5"><span id="ov-greet">Xin chào</span>, <span class="tg" id="ov-name">Admin</span></h2>
+            <p id="ov-sum" class="text-xs sm:text-sm text-[var(--muted)] mt-2 max-w-xl leading-relaxed">Đang tổng hợp số liệu...</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2.5">
+            <button type="button" data-goto="projects-new" class="btn inline-flex items-center gap-2"><i data-ic="plus" class="w-4 h-4"></i>Thêm dự án mới</button>
+            <button type="button" data-goto="inquiries" class="btn2 inline-flex items-center gap-2"><i data-ic="inbox" class="w-4 h-4"></i>Mở hộp thư</button>
+          </div>
+        </div>
+
+        <!-- 4 THẺ KPI -->
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass-card spotlight-card p-4 sm:p-5 fade-up" style="animation-delay:.02s">
+            <div class="flex items-center justify-between"><span class="text-[11px] sm:text-xs font-semibold text-[var(--muted)]">Tổng dự án hiển thị</span><span class="kpi-ico bg-cyan-500/15 text-cyan-400"><i data-ic="rocket" class="w-[18px] h-[18px]"></i></span></div>
+            <div class="mt-3 flex items-baseline gap-2 flex-wrap"><span id="kpi-total-proj" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0</span><span id="kpi-feat-proj" class="mono text-[11px] text-amber-400">0 nổi bật</span></div>
+            <div class="mt-2 text-[11px] text-[var(--muted)] hidden sm:block">Cập nhật trực tiếp lên trang chủ</div>
+          </div>
+          <div class="glass-card spotlight-card p-4 sm:p-5 fade-up" style="animation-delay:.06s">
+            <div class="flex items-center justify-between"><span class="text-[11px] sm:text-xs font-semibold text-[var(--muted)]">Liên hệ chưa đọc</span><span class="kpi-ico bg-rose-500/15 text-rose-400"><i data-ic="mail" class="w-[18px] h-[18px]"></i></span></div>
+            <div class="mt-3 flex items-baseline gap-2 flex-wrap"><span id="kpi-unread-inq" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0</span><span id="kpi-total-inq" class="mono text-[11px] text-[var(--muted)]">/ 0 tổng tin</span></div>
+            <div class="mt-2 text-[11px] text-[var(--muted)] hidden sm:block">Tự động chuyển tiếp về Gmail</div>
+          </div>
+          <div class="glass-card spotlight-card p-4 sm:p-5 fade-up" style="animation-delay:.1s">
+            <div class="flex items-center justify-between"><span class="text-[11px] sm:text-xs font-semibold text-[var(--muted)]">Tỷ lệ đã phản hồi</span><span class="kpi-ico bg-emerald-500/15 text-emerald-400"><i data-ic="zap" class="w-[18px] h-[18px]"></i></span></div>
+            <div class="mt-3 flex items-baseline gap-2 flex-wrap"><span id="kpi-handled-rate" class="text-2xl sm:text-3xl font-extrabold tracking-tight">100%</span><span id="kpi-handled-cnt" class="mono text-[11px] text-emerald-400">0 đã xử lý</span></div>
+            <div class="mt-2.5 h-1.5 w-full bg-white/10 rounded-full overflow-hidden"><div id="kpi-handled-bar" class="h-full rounded-full transition-all duration-500" style="width:100%;background:var(--g)"></div></div>
+          </div>
+          <div class="glass-card spotlight-card p-4 sm:p-5 fade-up" style="animation-delay:.14s">
+            <div class="flex items-center justify-between"><span class="text-[11px] sm:text-xs font-semibold text-[var(--muted)]">Nhóm giải pháp chính</span><span class="kpi-ico bg-indigo-500/15 text-indigo-400"><i data-ic="layers" class="w-[18px] h-[18px]"></i></span></div>
+            <div class="mt-3"><span id="kpi-top-cat" class="text-base sm:text-lg font-extrabold tracking-tight block truncate">Đa lĩnh vực</span></div>
+            <div id="kpi-tech-count" class="mt-2 mono text-[11px] text-cyan-400">0 công nghệ đang triển khai</div>
+          </div>
+        </div>
+
+        <!-- BIỂU ĐỒ -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+          <div class="glass-panel p-4 sm:p-5 lg:col-span-8 fade-up">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div><h3 class="font-extrabold text-sm sm:text-base">Liên hệ nhận được — 14 ngày gần nhất</h3><p class="text-[11px] text-[var(--muted)] mt-0.5">Số tin khách gửi qua form &amp; trợ lý AI mỗi ngày</p></div>
+              <span id="ov-inq-total" class="mono text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 shrink-0">0 tin</span>
+            </div>
+            <div id="ov-chart-inq" class="flex items-end gap-1 sm:gap-1.5 h-40 sm:h-48"></div>
+          </div>
+          <div class="glass-panel p-4 sm:p-5 lg:col-span-4 fade-up">
+            <h3 class="font-extrabold text-sm sm:text-base">Trạng thái xử lý</h3>
+            <p class="text-[11px] text-[var(--muted)] mt-0.5 mb-4">Tỷ lệ tin theo trạng thái</p>
+            <div class="flex items-center gap-5">
+              <div id="ov-donut" class="donut shrink-0"><div class="donut-hole"><b id="ov-donut-num" class="text-xl font-extrabold">0</b><span class="text-[10px] text-[var(--muted)]">tổng tin</span></div></div>
+              <div id="ov-donut-legend" class="space-y-2.5 text-xs min-w-0 flex-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+          <div class="glass-panel p-4 sm:p-5 lg:col-span-4 fade-up">
+            <h3 class="font-extrabold text-sm sm:text-base mb-4">Dự án theo nhóm</h3>
+            <div id="ov-cat-bars" class="space-y-3.5"></div>
+            <div class="mt-5 pt-4 border-t border-[var(--border)]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">Công nghệ dùng nhiều</div>
+              <div id="ov-tech" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+          <div class="glass-panel p-4 sm:p-5 lg:col-span-8 fade-up">
+            <div class="flex items-center justify-between gap-3 mb-3.5">
+              <h3 class="font-extrabold text-sm sm:text-base">Liên hệ gần đây</h3>
+              <button type="button" data-goto="inquiries" class="btn2 !py-1.5 !px-3">Xem tất cả →</button>
+            </div>
+            <div id="ov-recent" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUẢN LÝ DỰ ÁN ================= -->
+      <section id="sec-projects" class="hidden space-y-4 fade-up">
+        <div class="glass-panel p-4 sm:p-5 flex flex-col xl:flex-row gap-3 xl:items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold flex items-center gap-2">Danh sách dự án <span id="cnt" class="mono text-xs px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300"></span></h2>
+            <p class="text-xs text-[var(--muted)] mt-0.5">Mỗi trang 8 dự án. Dùng nút mũi tên để đổi thứ tự, đánh dấu sao để ưu tiên hiển thị đầu trang.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[160px] sm:flex-initial">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"><i data-ic="search" class="w-4 h-4"></i></span>
+              <input id="q" class="inp !pl-8 sm:w-56" placeholder="Tìm tên dự án, danh mục..." />
+            </div>
+            <select id="cat-filter" class="inp sm:w-44"><option value="all">Tất cả nhóm</option></select>
+            <button id="b-cats" type="button" class="btn2 shrink-0" title="Thêm / sửa / xóa danh mục"><i data-ic="tag" class="w-4 h-4"></i>Danh mục</button>
+            <button id="b-exp" type="button" class="btn2 shrink-0" title="Xuất file sao lưu JSON"><i data-ic="download" class="w-4 h-4"></i>Xuất JSON</button>
+            <label class="btn2 shrink-0 cursor-pointer" title="Nhập dữ liệu từ file JSON"><i data-ic="upload" class="w-4 h-4"></i>Nhập JSON<input id="b-imp" type="file" accept=".json" class="hidden" /></label>
+          </div>
+        </div>
+        <div id="list" class="space-y-3"></div>
+        <div id="pager" class="pager"></div>
+      </section>
+
+      <!-- ================= LIÊN HỆ ================= -->
+      <section id="sec-inquiries" class="hidden space-y-4 fade-up">
+        <div class="glass-panel p-4 sm:p-5 flex flex-col xl:flex-row gap-3 xl:items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold flex items-center gap-2">Hộp thư khách hàng <span id="inq-cnt" class="mono text-xs px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300"></span></h2>
+            <p class="text-xs text-[var(--muted)] mt-0.5">Bản sao thông báo đã gửi về <span class="mono text-cyan-400 break-all">nguyenthanhdo11b5@gmail.com</span>. Bấm vào từng thẻ để xem chi tiết.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[160px] sm:flex-initial">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"><i data-ic="search" class="w-4 h-4"></i></span>
+              <input id="inq-q" class="inp !pl-8 sm:w-56" placeholder="Tìm tên, SĐT, nội dung..." />
+            </div>
+            <select id="inq-filter" class="inp sm:w-44">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unread">● Mới chưa đọc</option>
+              <option value="read">Đã đọc</option>
+              <option value="handled">Đã liên hệ / xử lý</option>
+            </select>
+            <select id="inq-rep" class="inp sm:w-48" title="Lọc khách liên hệ nhiều lần (trùng SĐT hoặc Email)">
+              <option value="all">Mọi khách</option>
+              <option value="2plus">Khách quay lại (2 lần trở lên)</option>
+              <option value="2">Đúng 2 lần</option>
+              <option value="3">Đúng 3 lần</option>
+              <option value="4">Đúng 4 lần</option>
+              <option value="5">5 lần trở lên</option>
+            </select>
+            <button id="b-inq-refresh" type="button" class="btn2 shrink-0"><i data-ic="refresh" class="w-4 h-4"></i>Làm mới</button>
+          </div>
+        </div>
+        <div id="inq-pills" class="flex gap-2 overflow-x-auto pb-1 -mx-3 px-3 sm:mx-0 sm:px-0" style="scrollbar-width:none"></div>
+        <div id="inq-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG DƯỚI (MOBILE) -->
+  <nav id="mobile-tabbar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-topbar border-t border-[var(--border)]" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="grid grid-cols-4 items-end px-2 pt-1.5 pb-1.5">
+      <button type="button" data-tab="overview" class="tabbar-btn active"><span><i data-ic="grid" class="w-5 h-5"></i></span><em>Tổng quan</em></button>
+      <button type="button" data-tab="projects" class="tabbar-btn"><span><i data-ic="folder" class="w-5 h-5"></i></span><em>Dự án</em></button>
+      <button type="button" data-tab="inquiries" class="tabbar-btn relative"><span><i data-ic="inbox" class="w-5 h-5"></i></span><em>Liên hệ</em><i id="tabbar-badge" class="hidden"></i></button>
+      <button type="button" data-goto="projects-new" class="tabbar-btn"><span class="tabbar-add"><i data-ic="plus" class="w-5 h-5"></i></span><em>Thêm mới</em></button>
+    </div>
+  </nav>
+</div>
+
+<!-- =========================================================
+     MODAL XEM CHI TIẾT LIÊN HỆ
+========================================================= -->
+<div id="inq-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md overflow-y-auto p-0 sm:p-5">
+  <div class="glass-panel fade-up w-full max-w-5xl mx-auto sm:my-4 shadow-2xl rounded-none sm:rounded-3xl min-h-[100dvh] sm:min-h-0 flex flex-col">
+    <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4 glass-topbar sm:rounded-t-3xl sticky top-0 z-10" style="padding-top:max(1rem,env(safe-area-inset-top))">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2"><span id="inq-m-status" class="mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300"></span><span id="inq-m-rep" class="hidden inline-flex items-center gap-1 whitespace-nowrap mono text-[11px] px-2.5 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/15 text-amber-300"></span></div>
+        <h3 id="inq-m-name" class="text-lg font-extrabold mt-1.5 truncate"></h3>
+        <p id="inq-m-meta" class="mono text-[11px] text-[var(--muted)] mt-0.5"></p>
+      </div>
+      <button id="inq-m-close" type="button" class="btn2 icon" aria-label="Đóng"><i data-ic="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5 p-5 flex-1">
+      <!-- CỘT TRÁI: nội dung khách gửi -->
+      <div class="space-y-3 text-sm min-w-0">
+        <div class="rounded-xl bg-white/[0.03] border border-[var(--border)] p-3.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Thông tin liên hệ</div>
+          <div id="inq-m-contact" class="font-semibold text-cyan-400 mt-1 select-all break-all"></div>
+          <div id="inq-m-quick" class="flex flex-wrap gap-2 mt-2.5"></div>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-[var(--border)] p-3.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Dịch vụ / Nguồn yêu cầu</div>
+          <div id="inq-m-service" class="mt-1"></div>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-[var(--border)] p-3.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Nội dung tin nhắn</div>
+          <p id="inq-m-message" class="whitespace-pre-line leading-relaxed mt-1.5 text-sm opacity-95"></p>
+        </div>
+        <div id="inq-m-other" class="hidden rounded-xl bg-amber-500/[0.06] border border-amber-500/25 p-3.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5"><i data-ic="repeat" class="w-3.5 h-3.5"></i>Các lần liên hệ khác của khách này</div>
+          <div id="inq-m-other-list" class="mt-2 space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: phản hồi trực tiếp -->
+      <div class="space-y-3 min-w-0">
+        <div class="rounded-2xl border border-[var(--border)] bg-white/[0.02] p-4">
+          <div class="flex items-center justify-between gap-2 mb-3"><div class="font-bold text-sm flex items-center gap-2"><i data-ic="reply" class="w-4 h-4"></i>Phản hồi khách</div><span class="mono text-[10px] text-[var(--muted)]">Gửi xong tự chuyển “Đã liên hệ”</span></div>
+          <div id="rp-channels" class="grid grid-cols-3 gap-2 mb-3">
+            <button type="button" data-ch="email" class="ch-btn active"><i data-ic="mail" class="w-4 h-4"></i><span>Email</span></button>
+            <button type="button" data-ch="zalo" class="ch-btn"><i data-ic="msg" class="w-4 h-4"></i><span>Zalo</span></button>
+            <button type="button" data-ch="sms" class="ch-btn"><i data-ic="phone" class="w-4 h-4"></i><span>SMS / Gọi</span></button>
+          </div>
+          <div id="rp-to" class="mono text-[11px] text-[var(--muted)] mb-2 break-all"></div>
+          <textarea id="rp-text" rows="5" class="inp" placeholder="Nhập nội dung phản hồi cho khách..."></textarea>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button id="rp-send" type="button" class="btn grow sm:grow-0"><i data-ic="send" class="w-4 h-4"></i><span id="rp-send-lbl">Gửi Email &amp; ghi nhận</span></button>
+            <button id="rp-log" type="button" class="btn2 grow sm:grow-0" title="Đã trả lời bên ngoài (gọi điện, nhắn tin...) — chỉ lưu lại lịch sử"><i data-ic="check" class="w-4 h-4"></i>Chỉ xác nhận đã liên hệ</button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] bg-white/[0.02] p-4">
+          <div class="font-bold text-sm flex items-center gap-2 mb-3"><i data-ic="history" class="w-4 h-4"></i>Lịch sử trao đổi <span id="rp-cnt" class="mono text-[10px] px-1.5 py-0.5 rounded bg-white/10">0</span></div>
+          <div id="rp-history" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 border-t border-[var(--border)] glass-topbar sm:rounded-b-3xl" style="padding-bottom:max(1rem,env(safe-area-inset-bottom))">
+      <button id="inq-m-delete" type="button" class="btn2 danger"><i data-ic="trash" class="w-4 h-4"></i>Xóa tin</button>
+      <div class="flex gap-2">
+        <button id="inq-m-mark-read" type="button" class="btn2">Đánh dấu đã đọc</button>
+        <button id="inq-m-mark-handled" type="button" class="btn"><i data-ic="check" class="w-4 h-4"></i>Đã liên hệ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL QUẢN LÝ DANH MỤC -->
+<div id="cat-modal" class="hidden fixed inset-0 z-[55] bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="glass-panel fade-up w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92dvh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+      <h3 class="font-extrabold text-base flex items-center gap-2"><i data-ic="tag" class="w-5 h-5"></i>Danh mục dự án</h3>
+      <button id="cat-x" type="button" class="btn2 icon" aria-label="Đóng"><i data-ic="x" class="w-4 h-4"></i></button>
+    </div>
+    <form id="cat-form" class="px-5 pt-4 flex gap-2">
+      <input id="cat-name" class="inp flex-1" maxlength="40" placeholder="Tên danh mục mới (vd: Nhà hàng &amp; F&amp;B)" required />
+      <button type="submit" class="btn shrink-0"><i data-ic="plus" class="w-4 h-4"></i>Thêm</button>
+    </form>
+    <p class="px-5 mt-2 text-[11px] text-[var(--muted)]">Tạo danh mục mới rồi chọn ngay trong form thêm / sửa dự án. Đổi tên danh mục sẽ cập nhật tất cả dự án thuộc nhóm đó.</p>
+    <div id="cat-list" class="p-5 space-y-2 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL EDITOR THÊM / SỬA DỰ ÁN
+========================================================= -->
+<div id="ed" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md overflow-y-auto p-0 sm:p-6">
+  <form id="f-ed" class="glass-panel fade-up relative w-full max-w-3xl mx-auto sm:my-auto rounded-none sm:rounded-3xl shadow-2xl">
+    <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-[var(--border)] glass-topbar sm:rounded-t-3xl" style="padding-top:max(1rem,env(safe-area-inset-top))">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background:var(--g)"><i data-ic="edit" class="w-4 h-4"></i></span>
+        <h3 id="ed-title" class="font-extrabold text-base sm:text-lg">Thêm dự án</h3>
+      </div>
+      <button type="button" id="ed-x" class="btn2 icon" aria-label="Đóng"><i data-ic="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div class="p-5 sm:p-6 space-y-5">
+      <!-- Upload Ảnh -->
+      <div>
+        <label class="l">Ảnh đại diện dự án (kéo thả hoặc bấm chọn — tự động nén &amp; tối ưu dung lượng)</label>
+        <label id="drop" class="drop rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer overflow-hidden min-h-[180px] relative">
+          <img id="pv" class="hidden absolute inset-0 w-full h-full object-cover" alt="" />
+          <div id="pv-ph" class="p-6 text-[var(--muted)] text-sm">
+            <div class="mb-1.5 flex justify-center opacity-70"><i data-ic="image" class="w-8 h-8"></i></div>
+            Bấm hoặc kéo ảnh chụp màn hình website vào đây<br>
+            <span class="text-[11px] opacity-75">Nếu bỏ trống, hệ thống sẽ tự render giao diện mockup</span>
+          </div>
+          <input id="e-file" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button type="button" id="e-rmimg" class="hidden mt-2 text-xs font-medium text-rose-400 hover:underline">Gỡ ảnh hiện tại</button>
+      </div>
+
+      <!-- Thông tin cơ bản -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="l">Tên dự án *</label>
+          <input id="e-title" required maxlength="90" class="inp" placeholder="vd: Vũng Tàu Trip — Cổng Du Lịch & Đặt Phòng" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="l">Mô tả ngắn dưới tên <span id="c-sub" class="opacity-70"></span></label>
+          <input id="e-sub" maxlength="140" class="inp" placeholder="1 câu tóm tắt ngắn gọn phạm vi dự án" />
+        </div>
+        <div>
+          <label class="l">Danh mục *</label>
+          <div class="flex gap-2"><select id="e-cat" class="inp flex-1"></select><button type="button" id="e-cat-new" class="btn2 icon shrink-0" title="Tạo danh mục mới và gán ngay"><i data-ic="plus" class="w-4 h-4"></i></button></div>
+        </div>
+        <div>
+          <label class="l">Năm triển khai</label>
+          <input id="e-year" maxlength="9" class="inp" placeholder="2026" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="l">Link website (mỗi dòng 1 link; hỗ trợ định dạng <span class="mono text-cyan-400">Tên hiển thị | https://...</span>)</label>
+          <textarea id="e-urls" rows="2" class="inp" placeholder="https://example.com"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="l">Giới thiệu hiển thị trên thẻ <span id="c-sum" class="opacity-70"></span></label>
+          <textarea id="e-sum" rows="3" maxlength="260" class="inp" placeholder="Dự án giải quyết vấn đề gì, dành cho ai, điểm nổi bật (khuyên dùng 100–160 ký tự)"></textarea>
+        </div>
+        <div>
+          <label class="l">Bài toán &amp; yêu cầu thực tế</label>
+          <textarea id="e-ch" rows="4" class="inp" placeholder="Khó khăn của khách hàng trước khi triển khai..."></textarea>
+        </div>
+        <div>
+          <label class="l">Giải pháp kiến trúc &amp; kỹ thuật</label>
+          <textarea id="e-so" rows="4" class="inp" placeholder="Cách tối ưu tốc độ, UX/UI, luồng dữ liệu..."></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="l">Kết quả &amp; điểm nổi bật (mỗi dòng 1 ý — hiển thị ở trang chi tiết dự án)</label>
+          <textarea id="e-res" rows="3" class="inp" placeholder="Giảm thời gian tải trang xuống dưới 1 giây&#10;Tăng lượng đặt phòng trực tuyến..."></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="l">Công nghệ sử dụng (ngăn cách bằng dấu phẩy)</label>
+          <input id="e-tech" class="inp" placeholder="WordPress, PHP 8, Tailwind CSS, AJAX, Local SEO" />
+        </div>
+      </div>
+
+      <!-- Chỉ số kết quả -->
+      <div>
+        <label class="l">Chỉ số / kết quả nổi bật (tối đa 4 — tên chỉ số &amp; giá trị)</label>
+        <div id="e-met" class="grid sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <label class="flex items-center gap-2.5 text-sm cursor-pointer p-3 rounded-xl bg-white/[0.03] border border-[var(--border)]">
+        <input id="e-feat" type="checkbox" class="w-4 h-4 accent-cyan-400 rounded" />
+        <span class="inline-flex items-center gap-2"><i data-ic="star" class="w-4 h-4 text-amber-400"></i> <b>Đánh dấu dự án nổi bật</b> (Ưu tiên ghim lên đầu danh sách)</span>
+      </label>
+    </div>
+
+    <div class="sticky bottom-0 flex gap-3 justify-end px-5 py-4 border-t border-[var(--border)] glass-topbar sm:rounded-b-3xl" style="padding-bottom:max(1rem,env(safe-area-inset-top))">
+      <button type="button" id="ed-c" class="btn2">Hủy bỏ</button>
+      <button type="submit" class="btn"><i data-ic="save" class="w-4 h-4"></i>Lưu &amp; hiển thị ngay</button>
+    </div>
+  </form>
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>

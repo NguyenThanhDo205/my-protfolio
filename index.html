@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Cloudy Dont — Frontend &amp; WordPress Creative Developer</title>
+<meta name="description" content="Portfolio Cloudy Dont (Nguyễn Thành Đô) — Frontend & WordPress Developer: Webo, Vũng Tàu Trip, Bookedin, Mitsubishi 7 Stars, Panna Edu." />
+<meta name="theme-color" content="#060913" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2338bdf8%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z%27/%3E%3C/svg%3E" />
+<meta property="og:title" content="Cloudy Dont — Frontend &amp; WordPress Creative Developer" />
+<meta property="og:description" content="Portfolio 12+ hệ thống web thực tế: Webo, Vũng Tàu Trip, Bookedin, Mitsubishi 7 Stars, Panna Edu." />
+<meta property="og:type" content="website" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/icons.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="view-landing intro-active antialiased selection:bg-white/20 selection:text-white">
+<!-- INTRO ĐẦU TRANG -->
+<div id="intro-splash" class="intro-splash" role="status" aria-live="polite" aria-label="Đang tải portfolio Cloudy Dont">
+  <div class="intro-orb intro-orb-1"></div>
+  <div class="intro-orb intro-orb-2"></div>
+  <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-sm w-full space-y-5">
+    <div class="intro-logo-box w-20 h-20 rounded-3xl bg-theme-gradient flex items-center justify-center text-4xl border border-white/20"><i data-ic="cloud" class="w-10 h-10"></i></div>
+    <div class="space-y-1">
+      <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Cloudy <span class="text-theme-gradient">Dont</span></div>
+      <div class="text-[11px] sm:text-xs font-mono-code text-slate-400 tracking-wider uppercase">Frontend &amp; WordPress Creative Developer</div>
+    </div>
+    <div class="w-48 sm:w-56 h-1.5 rounded-full bg-white/10 overflow-hidden">
+      <div class="intro-progress-fill h-full rounded-full bg-theme-gradient"></div>
+    </div>
+    <button id="intro-skip-btn" type="button" class="text-[11px] font-mono-code text-slate-400 hover:text-white transition-colors">Bỏ qua giới thiệu →</button>
+  </div>
+</div>
+
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas" class="deco fixed inset-0 pointer-events-none z-[-2] opacity-55"></canvas>
+<div class="fixed inset-0 bg-grid-pattern pointer-events-none z-[-2]"></div>
+<div class="deco"><div class="ambient-blob blob-1"></div><div class="ambient-blob blob-2"></div><div class="ambient-blob blob-3"></div></div>
+
+<!-- ===== DASHBOARD: BACKDROP + SIDEBAR (chỉ hiện khi bật giao diện Dashboard) ===== -->
+<div id="dash-backdrop" aria-hidden="true"></div>
+<aside id="dash-sidebar" class="dash-sidebar" aria-label="Bảng điều khiển">
+  <div class="dash-sidebar-scroll">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+      <a href="#dash-overview" id="sb-brand" class="flex items-center gap-2.5 group min-w-0">
+        <div id="sb-avatar" class="w-10 h-10 rounded-xl overflow-hidden bg-[#0b101d] border border-white/15 shadow-lg group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0"></div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-base tracking-tight text-white leading-none truncate">Cloudy <span class="text-theme-gradient">Dont</span></span>
+          <span class="text-[10px] font-mono-code text-slate-400 tracking-wider uppercase mt-1 truncate">Frontend &amp; WP Architect</span>
+        </div>
+      </a>
+      <button id="dash-close-btn" type="button" class="lg:hidden p-1.5 rounded-lg bg-white/5 text-slate-400 hover:text-white" aria-label="Đóng bảng điều khiển"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+
+    <div>
+      <div class="sb-label">Điều hướng</div>
+      <nav id="dash-nav" class="space-y-1">
+        <a href="#dash-overview" data-sec="dash-overview" class="sb-link active"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg><span>Tổng quan</span></a>
+        <a href="#hero" data-sec="hero" class="sb-link"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"/></svg><span>Giới thiệu</span></a>
+        <a href="#experience" data-sec="experience" class="sb-link"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Kinh nghiệm</span></a>
+        <a href="#projects" data-sec="projects" class="sb-link"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg><span>Dự án thực tế</span><span id="sb-proj-badge" class="sb-badge theme-badge">12</span></a>
+        <a href="#skills" data-sec="skills" class="sb-link"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg><span>Kỹ năng &amp; Công nghệ</span></a>
+        <a href="#contact" data-sec="contact" class="sb-link"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>Liên hệ</span></a>
+      </nav>
+    </div>
+
+    <div class="sb-widget space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold text-slate-200 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>Phiên truy cập</span>
+        <span class="text-[10px] font-mono-code text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 rounded">LIVE</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="sb-mini"><div class="text-[10px] text-slate-400">Thời gian xem</div><div id="sb-session" class="text-sm font-extrabold text-white mt-0.5 font-mono-code">00:00</div></div>
+        <div class="sb-mini"><div class="text-[10px] text-slate-400">Đã đọc trang</div><div id="sb-scroll" class="text-sm font-extrabold text-theme-gradient mt-0.5 font-mono-code">0%</div></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1"><span>Tiến độ cuộn</span><span id="sb-section" class="font-mono-code text-slate-300">overview</span></div>
+        <div class="sb-bar"><i id="sb-scroll-bar" style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="sb-widget space-y-2.5">
+      <div class="flex items-center justify-between"><span class="text-[11px] font-bold text-slate-200">Hiệu suất &amp; Core Vitals</span><span class="text-[10px] font-mono-code text-theme-gradient font-bold">98 / 100</span></div>
+      <div class="space-y-1"><div class="flex justify-between text-[10px]"><span class="text-slate-400">Google PageSpeed</span><span class="font-mono-code text-white font-semibold">98%</span></div><div class="sb-bar"><i style="width:98%"></i></div></div>
+      <div class="space-y-1"><div class="flex justify-between text-[10px]"><span class="text-slate-400">Technical SEO &amp; A11y</span><span class="font-mono-code text-white font-semibold">100%</span></div><div class="sb-bar"><i style="width:100%"></i></div></div>
+      <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-white/5 text-[10px] font-mono-code">
+        <div><div class="text-slate-500">TTFB</div><strong id="sb-ttfb" class="text-emerald-300">--</strong></div>
+        <div><div class="text-slate-500">Tải trang</div><strong id="sb-load" class="text-sky-300">--</strong></div>
+        <div><div class="text-slate-500">FPS</div><strong id="sb-fps" class="text-amber-300">--</strong></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-label">Giao diện</div>
+      <div class="view-switch-pill w-full" role="group" aria-label="Chuyển đổi giao diện">
+        <button type="button" data-view="landing" class="view-switch-btn active flex-1 justify-center"><svg class="" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg><span>Landing</span></button>
+        <button type="button" data-view="dashboard" class="view-switch-btn flex-1 justify-center"><svg class="" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg><span>Dashboard</span></button>
+      </div>
+      <button type="button" data-theme-open class="theme-open-btn w-full mt-3"><span class="flex items-center gap-2"><i data-ic="palette" class="w-4 h-4"></i><span>Màu sắc &amp; Mùa</span></span><span class="flex items-center gap-1.5"><i class="theme-dot"></i><span class="season-now text-[10px] font-mono-code text-slate-400">Mặc định</span></span></button>
+    </div>
+  </div>
+
+  <div class="dash-sidebar-foot">
+    <button id="dash-ai-btn" type="button" class="w-full py-2.5 px-3.5 rounded-xl btn-primary-theme text-xs font-semibold flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg><span>Trợ lý AI Tư vấn &amp; Liên hệ</span></button>
+    <button id="dash-login-btn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-[11px] font-mono-code text-slate-300 hover:text-white flex items-center justify-between transition-colors"><span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span id="dash-login-label">Đăng nhập Admin</span></span><span>→</span></button>
+  </div>
+</aside>
+
+<!-- NAV -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 glass-nav">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="hdr-row flex items-center justify-between h-16 sm:h-20 gap-2">
+      <button id="dash-open-btn" type="button" class="shrink-0 p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white" aria-label="Mở bảng điều khiển" aria-expanded="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg></button>
+      <a id="nav-brand" href="#hero" class="flex items-center gap-2.5 group shrink-0 min-w-0">
+        <div id="nav-avatar" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#0b101d] border border-white/15 shadow-lg group-hover:scale-105 group-hover:rotate-3 transition-transform"></div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none truncate">Cloudy <span class="text-theme-gradient">Dont</span></span>
+          <span class="nav-name-sub text-[10px] font-mono-code text-slate-400 tracking-wider uppercase mt-0.5 hidden sm:block">Frontend &amp; WP Architect</span>
+        </div>
+      </a>
+      <span id="dash-breadcrumb" class="mr-auto">
+        <span>~/workspace/</span><strong id="dash-crumb-now" class="text-white font-semibold">overview</strong>
+      </span>
+      <nav id="nav-landing-links" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#hero" class="nav-link">Giới thiệu</a>
+        <a href="#experience" class="nav-link">Kinh nghiệm</a>
+        <a href="#projects" class="nav-link">Dự án thực tế</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </nav>
+      <div id="view-switch" class="view-switch-pill hidden 2xl:inline-flex" role="group" aria-label="Chuyển đổi giao diện">
+        <button type="button" data-view="landing" class="view-switch-btn active" title="Giao diện Landing Page"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg><span>Landing</span></button>
+        <button type="button" data-view="dashboard" class="view-switch-btn" title="Giao diện Dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg><span>Dashboard</span></button>
+      </div>
+      <button id="view-toggle" type="button" class="view-toggle-m hidden lg:inline-flex 2xl:hidden shrink-0" aria-label="Chuyển giao diện Landing / Dashboard" title="Chuyển giao diện Landing / Dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></button>
+      <button id="theme-btn" type="button" data-theme-open class="theme-open-btn-sm shrink-0" aria-label="Màu sắc và mùa" title="Màu sắc &amp; Chế độ 4 mùa"><i data-ic="palette" class="w-[18px] h-[18px]"></i><i class="theme-dot"></i></button>
+        <button id="nav-open-ai-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold btn-outline-theme">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          <span>Trợ lý AI</span>
+        </button>
+        <button id="nav-login-btn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary-theme" aria-label="Đăng nhập admin">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"/></svg>
+          <span id="nav-login-label" class="hidden min-[420px]:inline">Login</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white" aria-label="Mở menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#070b15]/95 backdrop-blur-xl px-4 py-4 space-y-1.5">
+    <a href="#hero" class="mobile-nav-link block px-3 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Giới thiệu</a>
+    <a href="#experience" class="mobile-nav-link block px-3 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Dòng thời gian kinh nghiệm</a>
+    <a href="#projects" class="mobile-nav-link block px-3 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Dự án thực tế</a>
+    <a href="#skills" class="mobile-nav-link block px-3 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Kỹ năng &amp; Công nghệ</a>
+    <a href="#contact" class="mobile-nav-link block px-3 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Liên hệ hợp tác</a>
+    <a href="#login" id="mobile-login-btn" class="block px-3 py-3 rounded-xl text-sm font-semibold text-sky-300 hover:bg-white/5"><span class="inline-flex items-center gap-2"><i data-ic="lock" class="w-4 h-4"></i>Đăng nhập Admin</span></a>
+  </div>
+</header>
+
+<!-- Dải thống kê nhanh trên mobile/tablet khi bật Dashboard -->
+<div id="dash-mobile-strip" class="top-16 sm:top-20">
+  <div class="px-3 py-2 flex items-center justify-between gap-3 text-[11px] font-mono-code overflow-x-auto" style="scrollbar-width:none">
+    <div class="flex items-center gap-1.5 shrink-0"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-slate-400">Phiên:</span><strong id="ms-session" class="text-white">00:00</strong></div>
+    <div class="shrink-0 text-slate-400">Dự án: <strong id="ms-proj" class="text-theme-gradient">12</strong></div>
+    <div class="shrink-0 text-slate-400 hidden min-[400px]:block">PageSpeed: <strong class="text-emerald-300">98/100</strong></div>
+    <button id="ms-menu-btn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 text-white font-semibold">Menu &amp; Stats ▾</button>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD: TỔNG QUAN (chỉ hiện khi bật giao diện Dashboard) ===== -->
+<section id="dash-overview" class="max-w-7xl mx-auto w-full">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+    <div>
+      <span class="px-3 py-1 rounded-full text-[11px] font-mono-code uppercase tracking-wider theme-badge">Bảng điều khiển</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">Tổng quan <span class="text-theme-gradient">Portfolio</span></h2>
+      <p id="dash-date" class="text-slate-400 text-xs sm:text-sm mt-1.5">Số liệu cập nhật trực tiếp từ danh sách dự án đang hiển thị.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a href="#projects" class="px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary-theme inline-flex items-center gap-2">Xem dự án <svg class="w-3.5 h-3.5 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg></a>
+      <a href="#contact" class="px-4 py-2.5 rounded-xl text-xs font-semibold btn-outline-theme inline-flex items-center gap-2">Liên hệ hợp tác</a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-card kpi-card reveal reveal-up" style="--reveal-delay:0ms">
+        <div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-400">Dự án thực tế</span><span class="kpi-icon"><i data-ic="rocket" class="w-[18px] h-[18px]"></i></span></div>
+        <div class="mt-3.5 flex items-baseline gap-2"><span id="kpi-projects" class="kpi-value text-white">0</span></div>
+        <div class="mt-2 text-[11px] text-slate-400"><span class="inline-flex items-center gap-1 text-amber-300"><i data-ic="star" class="w-3.5 h-3.5"></i><span id="kpi-feat">0 nổi bật</span></span></div>
+      </div>
+      <div class="glass-card kpi-card reveal reveal-up" style="--reveal-delay:70ms">
+        <div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-400">Nhóm giải pháp</span><span class="kpi-icon"><i data-ic="layers" class="w-[18px] h-[18px]"></i></span></div>
+        <div class="mt-3.5 flex items-baseline gap-2"><span id="kpi-cats" class="kpi-value text-white">0</span></div>
+        <div class="mt-2 text-[11px] text-slate-400">Hệ sinh thái · Booking · Doanh nghiệp · Site tĩnh</div>
+      </div>
+      <div class="glass-card kpi-card reveal reveal-up" style="--reveal-delay:140ms">
+        <div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-400">Công nghệ sử dụng</span><span class="kpi-icon"><i data-ic="cpu" class="w-[18px] h-[18px]"></i></span></div>
+        <div class="mt-3.5 flex items-baseline gap-2"><span id="kpi-tech" class="kpi-value text-white">0</span></div>
+        <div class="mt-2 text-[11px] text-slate-400">Tổng hợp từ tất cả dự án</div>
+      </div>
+      <div class="glass-card kpi-card reveal reveal-up" style="--reveal-delay:210ms">
+        <div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-400">Năm kinh nghiệm</span><span class="kpi-icon"><i data-ic="timer" class="w-[18px] h-[18px]"></i></span></div>
+        <div class="mt-3.5 flex items-baseline gap-2"><span id="kpi-years" class="kpi-value text-white">0</span></div>
+        <div class="mt-2 text-[11px] text-slate-400">Từ 2019 đến nay</div>
+      </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 mt-3 sm:mt-4">
+    <div class="glass-card p-5 lg:col-span-5 reveal reveal-up">
+      <div class="flex items-center justify-between mb-4"><h3 class="text-sm font-bold text-white">Dự án theo nhóm giải pháp</h3><span class="text-[10px] font-mono-code text-slate-400">tỷ trọng</span></div>
+      <div id="dash-cat-bars" class="space-y-3.5"></div>
+    </div>
+    <div class="glass-card p-5 lg:col-span-4 reveal reveal-up" style="--reveal-delay:70ms">
+      <div class="flex items-center justify-between mb-4"><h3 class="text-sm font-bold text-white">Dự án theo năm triển khai</h3><span class="text-[10px] font-mono-code text-slate-400">số lượng</span></div>
+      <div id="dash-year-cols" class="flex items-end gap-3 h-36"></div>
+    </div>
+    <div class="glass-card p-5 lg:col-span-3 reveal reveal-up" style="--reveal-delay:140ms">
+      <h3 class="text-sm font-bold text-white mb-3">Lối tắt nhanh</h3>
+      <div class="space-y-2">
+        <button type="button" id="qa-ai" class="quick-act"><span class="kpi-icon !w-9 !h-9"><i data-ic="chat" class="w-[18px] h-[18px]"></i></span><span>Trợ lý AI<small>Hỏi nhanh &amp; báo giá</small></span></button>
+        <a href="#contact" class="quick-act"><span class="kpi-icon !w-9 !h-9"><i data-ic="mail" class="w-[18px] h-[18px]"></i></span><span>Gửi yêu cầu<small>Phản hồi qua Gmail</small></span></a>
+        <a href="https://webo.vn/" target="_blank" rel="noopener noreferrer" class="quick-act"><span class="kpi-icon !w-9 !h-9"><i data-ic="globe" class="w-[18px] h-[18px]"></i></span><span>Webo.vn<small>Hệ sinh thái chính</small></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card p-5 mt-3 sm:mt-4 reveal reveal-up">
+    <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">Công nghệ được dùng nhiều nhất</h3><span class="text-[10px] font-mono-code text-slate-400">top 10</span></div>
+    <div id="dash-tech-chips" class="flex flex-wrap gap-2"></div>
+  </div>
+</section>
+
+<!-- HERO -->
+<section id="hero" class="relative pt-24 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+    <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left reveal reveal-left">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full theme-badge text-xs sm:text-sm font-medium">
+        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-current"></span></span>
+        <span>Frontend &amp; WordPress Developer • Creative Web Engineer</span>
+      </div>
+      <h1 class="text-[2rem] leading-[1.15] sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+        Xin chào, tôi là <span class="text-theme-gradient">Nguyễn Thành Đô</span><br />
+        <span class="text-slate-100 text-xl sm:text-4xl lg:text-[40px] font-bold">Kiến Tạo <span id="typed-text" class="text-theme-gradient"></span><span class="caret"></span></span>
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+        Chuyên gia phát triển <strong class="text-white font-semibold">WordPress Custom Architecture, Flatsome / Elementor / WooCommerce, Custom PHP/JS/CSS Grid &amp; UI/UX Performance</strong>. Đồng hành cùng hàng loạt hệ thống thực tế từ nền tảng Webo, du lịch Vũng Tàu Trip, đặt lịch Bookedin đến showroom Mitsubishi Ô tô 7 Stars.
+      </p>
+      <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-2">
+        <a href="#projects" class="px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base btn-primary-theme inline-flex items-center justify-center gap-2.5"><span>Khám phá dự án thực tế</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <button id="hero-ai-btn" type="button" class="px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base btn-outline-theme inline-flex items-center justify-center gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Chat với trợ lý AI</span></button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+        <div><div class="text-xl sm:text-3xl font-extrabold text-white"><span data-count="12">0</span>+</div><div class="text-[11px] sm:text-sm text-slate-400 mt-0.5">Hệ thống vận hành</div></div>
+        <div><div class="text-xl sm:text-3xl font-extrabold text-white"><span data-count="98">0</span><span class="text-theme-gradient">+</span></div><div class="text-[11px] sm:text-sm text-slate-400 mt-0.5">PageSpeed / SEO</div></div>
+        <div><div class="text-xl sm:text-3xl font-extrabold text-white"><span data-count="100">0</span><span class="text-theme-gradient">%</span></div><div class="text-[11px] sm:text-sm text-slate-400 mt-0.5">Chuẩn Responsive</div></div>
+      </div>
+    </div>
+
+    <div class="deco lg:col-span-5 flex flex-col items-center justify-center reveal reveal-right" style="--reveal-delay:140ms">
+      <div id="avatar-tilt-area" class="avatar-tilt-wrapper w-full max-w-[320px] sm:max-w-[360px] mx-auto select-none">
+        <div id="avatar-3d-card" class="avatar-3d-card rounded-[28px] p-1.5">
+          <div class="avatar-glow-ring"></div><div class="avatar-glow-blur"></div>
+          <div class="relative z-10 rounded-[24px] bg-[#0b101d] border border-white/10 p-4 overflow-hidden">
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div>
+              <span class="text-[11px] font-mono-code text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10 truncate">cloudy_dont.jsx</span>
+            </div>
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-gradient-to-b from-slate-800/60 to-slate-950 border border-white/10 flex items-center justify-center">
+              <div id="avatar-svg-container" class="w-full h-full flex items-center justify-center"></div>
+              <img id="avatar-uploaded-img" src="" alt="Cloudy Dont" class="hidden w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 flex items-center justify-between gap-3 px-1">
+              <div class="min-w-0"><div class="text-sm font-bold text-white truncate">Cloudy Dont</div><div class="text-[11px] font-mono-code text-slate-400 truncate">Frontend &amp; WordPress Dev</div></div>
+              <span class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider theme-badge shrink-0">Active</span>
+            </div>
+            <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+              <button id="btn-switch-avatar" type="button" class="min-h-[42px] px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 inline-flex items-center justify-center gap-1.5 transition-colors"><i data-ic="refresh" class="w-4 h-4"></i><span>Mẫu <span id="avatar-style-idx">1</span>/3</span></button>
+              <label for="avatar-upload-input" class="cursor-pointer min-h-[42px] px-3 rounded-xl btn-primary-theme text-xs font-semibold inline-flex items-center justify-center gap-1.5" title="Tải ảnh đại diện từ máy tính"><i data-ic="upload" class="w-4 h-4"></i><span>Tải ảnh</span></label>
+              <input id="avatar-upload-input" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hidden lg:block text-xs text-slate-400 mt-8 font-mono-code text-center relative z-10">Di chuột vào thẻ để nghiêng nhẹ</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="deco-soft py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal reveal-up">
+    <span class="px-3.5 py-1 rounded-full text-xs font-mono-code uppercase tracking-wider theme-badge">Hành trình nghề nghiệp</span>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Dòng Thời Gian <span class="text-theme-gradient">Kinh Nghiệm</span></h2>
+    <p class="text-slate-400 text-sm sm:text-base mt-3">Quá trình kiến tạo giải pháp số, tối ưu trải nghiệm người dùng và vận hành các hệ thống web đa lĩnh vực.</p>
+  </div>
+  <div class="relative pl-8 sm:pl-12 space-y-8 sm:space-y-10" id="timeline"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal reveal-up">
+    <div>
+      <span class="px-3.5 py-1 rounded-full text-xs font-mono-code uppercase tracking-wider theme-badge">Sản phẩm đã triển khai</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Danh Sách <span class="text-theme-gradient">Dự Án Thực Tế</span></h2>
+      <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">Các hệ thống website, cổng thông tin, nền tảng booking và mạng lưới landing page đã hoàn thiện &amp; vận hành thực tế. Bấm vào từng thẻ để xem phân tích kỹ thuật hoặc truy cập website.</p>
+    </div>
+    <div class="flex flex-col gap-3 lg:items-end min-w-0">
+      <label class="proj-search"><span><i data-ic="search" class="w-4 h-4"></i></span><input id="project-search" type="search" placeholder="Tìm tên dự án, công nghệ..." autocomplete="off" /></label>
+      <div id="category-filters" class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-wrap lg:justify-end" style="scrollbar-width:none"></div>
+    </div>
+  </div>
+  <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+  <div id="toggle-projects-wrapper" class="mt-12 text-center">
+    <button id="btn-toggle-projects" type="button" class="px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold btn-outline-theme inline-flex items-center gap-2.5">
+      <span id="toggle-projects-text">Xem thêm 3 dự án mở rộng (12)</span>
+      <svg id="toggle-projects-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal reveal-up">
+    <span class="px-3.5 py-1 rounded-full text-xs font-mono-code uppercase tracking-wider theme-badge">Core Competencies</span>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Năng Lực <span class="text-theme-gradient">Chuyên Môn &amp; Công Nghệ</span></h2>
+    <p class="text-slate-400 text-sm sm:text-base mt-3">Tối ưu toàn diện từ giao diện người dùng (Frontend UI/UX) đến kiến trúc hệ thống quản trị (WordPress Custom &amp; Backend).</p>
+  </div>
+  <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+  <div class="glass-card p-5 sm:p-10 lg:p-12 relative overflow-hidden reveal reveal-zoom">
+    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-theme-gradient opacity-20 blur-3xl pointer-events-none"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="px-3.5 py-1 rounded-full text-xs font-mono-code uppercase tracking-wider theme-badge">Kết nối trực tiếp</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Bắt đầu dự án web tiếp theo cùng <span class="text-theme-gradient">Cloudy Dont</span></h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Bạn cần website doanh nghiệp, cổng du lịch đặt phòng, showroom ô tô, hệ thống giáo dục hay mạng lưới landing page chuẩn SEO? Hãy gửi thông tin hoặc trò chuyện ngay với <strong>Trợ lý AI</strong> ở góc phải màn hình!</p>
+        <div class="space-y-4 pt-2">
+          <div class="flex items-center gap-3.5"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-theme-gradient"><i data-ic="globe" class="w-5 h-5"></i></div><div class="min-w-0"><div class="text-xs text-slate-400">Hệ sinh thái chính</div><a href="https://webo.vn/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-sky-300 transition-colors">https://webo.vn/</a></div></div>
+          <div class="flex items-center gap-3.5"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-theme-gradient"><i data-ic="mail" class="w-5 h-5"></i></div><div class="min-w-0"><div class="text-xs text-slate-400">Email &amp; Tư vấn</div><a href="mailto:nguyenthanhdo11b5@gmail.com" class="text-sm font-semibold text-white break-all hover:text-sky-300 transition-colors">nguyenthanhdo11b5@gmail.com</a></div></div>
+          <button id="contact-open-ai-chat" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold btn-outline-theme inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span>Mở khung Chat AI Tư Vấn &amp; Báo Giá Nhanh</span></button>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="space-y-4 bg-white/[0.02] border border-white/10 rounded-2xl p-4 sm:p-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="contact-name" class="block text-xs font-medium text-slate-300 mb-1.5">Họ và tên của bạn *</label><input id="contact-name" type="text" required placeholder="Nhập họ tên..." class="w-full px-4 py-3 rounded-xl bg-[#070b15]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 transition-colors" /></div>
+            <div><label for="contact-email" class="block text-xs font-medium text-slate-300 mb-1.5">SĐT / Zalo / Email *</label><input id="contact-email" type="text" required placeholder="0905... hoặc email@domain.com" class="w-full px-4 py-3 rounded-xl bg-[#070b15]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 transition-colors" /></div>
+          </div>
+          <div><label for="contact-service" class="block text-xs font-medium text-slate-300 mb-1.5">Dịch vụ / Loại website quan tâm</label>
+            <select id="contact-service" class="w-full px-4 py-3 rounded-xl bg-[#070b15]/85 border border-white/10 text-white focus:outline-none focus:border-white/40 transition-colors">
+              <option>Website Doanh nghiệp / Thương hiệu</option><option>Cổng Du lịch / Booking Đặt phòng</option><option>Hệ thống Site Tĩnh / Landing Page SEO</option><option>Tùy biến WordPress / Plugin / Tối ưu tốc độ</option>
+            </select></div>
+          <div><label for="contact-message" class="block text-xs font-medium text-slate-300 mb-1.5">Nội dung yêu cầu *</label><textarea id="contact-message" rows="4" required placeholder="Mô tả ngắn gọn yêu cầu hoặc website mẫu bạn ưng ý..." class="w-full px-4 py-3 rounded-xl bg-[#070b15]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 transition-colors resize-none"></textarea></div>
+          <button id="contact-submit" type="submit" class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm sm:text-base btn-primary-theme flex items-center justify-center gap-2"><span>Gửi thông tin liên hệ</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 text-xs sm:text-sm text-slate-400">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <p>© 2026 <span class="text-white font-semibold">Cloudy Dont</span> — Frontend &amp; WordPress Creative Developer.</p>
+    <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 font-mono-code text-xs"><a href="https://webo.vn/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Webo.vn</a><span>•</span><a href="https://doc.webo.vn/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Doc.webo.vn</a><span>•</span><a href="https://bookedin.vn/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Bookedin.vn</a></div>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div id="project-modal" class="fixed inset-0 z-[55] hidden items-center justify-center p-2.5 sm:p-6 modal-backdrop overflow-y-auto" role="dialog" aria-modal="true">
+  <div id="project-modal-card" class="relative w-full max-w-4xl rounded-3xl bg-[#0a0f1c] border border-white/15 shadow-2xl overflow-hidden my-auto transition-all duration-300 scale-95 opacity-0">
+    <div class="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-white/10 bg-white/[0.02] gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-wrap"><span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-mono-code theme-badge"></span><span id="modal-year" class="text-xs font-mono-code text-slate-400"></span></div>
+      <button id="btn-close-modal" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors shrink-0" aria-label="Đóng"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="p-4 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
+      <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#060912]"><div id="modal-mockup-container" class="w-full h-44 sm:h-64 flex items-center justify-center"></div></div>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div><h3 id="modal-title" class="text-xl sm:text-3xl font-extrabold text-white"></h3><p id="modal-subtitle" class="text-slate-400 text-xs sm:text-sm mt-1"></p></div>
+        <div id="modal-live-links" class="flex flex-wrap gap-2.5 shrink-0"></div>
+      </div>
+      <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5">
+        <div class="text-sky-300 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2"><span class="inline-flex items-center gap-2"><i data-ic="target" class="w-4 h-4"></i>Tổng quan dự án</span></div>
+        <p id="modal-summary" class="text-slate-200 text-xs sm:text-sm leading-relaxed"></p>
+      </div>
+      <div id="modal-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5"><div class="text-rose-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5"><span class="inline-flex items-center gap-2"><i data-ic="bug" class="w-4 h-4"></i>Bài toán &amp; Yêu cầu</span></div><p id="modal-challenge" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p></div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5"><div class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5"><span class="inline-flex items-center gap-2"><i data-ic="cpu" class="w-4 h-4"></i>Giải pháp kỹ thuật</span></div><p id="modal-solution" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p></div>
+      </div>
+      <div id="modal-results-box" class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5">
+        <div class="text-theme-gradient font-bold text-xs sm:text-sm uppercase tracking-wider mb-3"><span class="inline-flex items-center gap-2 text-sky-300"><i data-ic="award" class="w-4 h-4"></i>Kết quả &amp; Điểm nổi bật</span></div>
+        <ul id="modal-results" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
+      </div>
+      <div><h4 class="text-xs font-mono-code uppercase tracking-wider text-slate-400 mb-3">Công nghệ &amp; Nền tảng triển khai</h4><div id="modal-tech-stack" class="flex flex-wrap gap-2"></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ALL PROJECTS POPUP (RESPONSIVE / ALL) -->
+<div id="all-projects-modal" class="fixed inset-0 z-[56] hidden items-stretch lg:items-center justify-center p-0 lg:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="all-projects-title">
+  <div id="all-projects-card" class="relative w-full lg:max-w-6xl lg:rounded-3xl bg-[#0a0f1c] lg:bg-[#0a0f1c]/95 lg:border border-white/15 shadow-2xl overflow-hidden flex flex-col h-[100dvh] lg:h-auto lg:max-h-[88vh] transition-all duration-300 scale-95 opacity-0">
+    <div class="px-4 sm:px-6 py-4 border-b border-white/10 bg-white/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code theme-badge">Kho lưu trữ dự án</span>
+        <h3 id="all-projects-title" class="text-lg sm:text-2xl font-extrabold text-white mt-1">
+          Tất Cả Dự Án Thực Tế <span id="all-projects-count" class="text-sm font-mono-code text-slate-400"></span>
+        </h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="all-projects-search" type="search" placeholder="Tìm tên, công nghệ..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-[#070b15] border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/35" />
+        <button id="btn-close-all-projects" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors shrink-0" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="all-projects-filters" class="px-4 sm:px-6 py-2.5 border-b border-white/10 bg-white/[0.015] flex gap-2 overflow-x-auto shrink-0" style="scrollbar-width:none"></div>
+
+    <div id="all-projects-grid" class="ap-grid p-4 sm:p-6 overflow-y-auto flex-1 min-h-0 grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 content-start"></div>
+  </div>
+</div>
+
+<!-- LOGIN ADMIN -->
+<div id="login-modal" class="fixed inset-0 z-[58] hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <form id="login-form" class="relative w-full max-w-sm rounded-3xl bg-[#0a0f1c] border border-white/15 shadow-2xl p-7 space-y-4 text-center transition-all duration-300 scale-95 opacity-0">
+    <button type="button" id="login-close" class="absolute top-3 right-3 p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300" aria-label="Đóng"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-theme-gradient flex items-center justify-center text-3xl shadow-lg float-y"><i data-ic="cloud" class="w-8 h-8"></i></div>
+    <div><h2 id="login-title" class="text-xl font-extrabold text-white">Đăng nhập <span class="text-theme-gradient">Admin</span></h2><p class="text-xs text-slate-400 mt-1">Khu vực riêng của chủ website</p></div>
+    <input id="login-email" type="email" required autocomplete="username" placeholder="Email admin" class="w-full px-4 py-3 rounded-xl bg-[#070b15] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
+    <input id="login-pw" type="password" required autocomplete="current-password" placeholder="Mật khẩu" class="w-full px-4 py-3 rounded-xl bg-[#070b15] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
+    <p id="login-err" class="text-xs text-rose-400 min-h-[1rem]" role="alert"></p>
+    <button id="login-btn" type="submit" class="w-full py-3 rounded-xl font-semibold text-sm btn-primary-theme">Đăng nhập</button>
+    <button type="button" id="login-forgot" class="text-[11px] text-slate-500 hover:text-sky-300">Quên mật khẩu?</button>
+  </form>
+</div>
+
+<!-- AI CHAT -->
+<button id="ai-box-fab" type="button" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl btn-primary-theme ai-fab-pulse flex items-center gap-2 font-semibold text-xs sm:text-sm shadow-2xl" style="margin-bottom:env(safe-area-inset-bottom)" aria-label="Mở trợ lý AI">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  <span>Trợ lý AI</span>
+</button>
+<aside id="ai-box-panel" class="fixed z-[56] bottom-20 right-3 sm:right-5 w-[calc(100vw-1.5rem)] sm:w-[400px] max-h-[80vh] rounded-3xl bg-[#0a0f1d]/95 backdrop-blur-2xl border border-white/15 shadow-2xl hidden flex-col overflow-hidden transition-all duration-300 scale-95 opacity-0 origin-bottom-right" style="margin-bottom:env(safe-area-inset-bottom)">
+  <div class="px-4 py-3.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div id="chat-avatar" class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-[#0b101d]"></div>
+      <div><div class="text-sm font-bold text-white leading-tight">Cloudy AI Assistant</div><div class="text-[11px] font-mono-code text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Tư vấn &amp; liên hệ</div></div>
+    </div>
+    <button id="ai-box-close" type="button" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white" aria-label="Đóng"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  </div>
+  <div id="ai-chat-messages" class="p-4 space-y-3 overflow-y-auto flex-1 min-h-[160px] max-h-[300px] text-xs"></div>
+  <div class="px-3 py-2 border-t border-white/10 bg-white/[0.015] flex flex-wrap gap-1.5">
+    <button type="button" data-chat-q="Tư vấn làm web giống Vũng Tàu Trip / Bookedin" class="ai-chat-chip inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-slate-200"><i data-ic="pin" class="w-3.5 h-3.5"></i><span>Web Du lịch</span></button>
+    <button type="button" data-chat-q="Báo giá thiết kế website WordPress chuẩn SEO" class="ai-chat-chip inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-slate-200"><i data-ic="tag" class="w-3.5 h-3.5"></i><span>Báo giá</span></button>
+    <button type="button" data-chat-q="Tôi muốn để lại thông tin liên hệ" class="ai-chat-chip inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-slate-200"><i data-ic="phone" class="w-3.5 h-3.5"></i><span>Gửi liên hệ</span></button>
+  </div>
+  <form id="ai-quick-contact-box" class="hidden mx-3 my-2 p-3 rounded-2xl bg-white/[0.04] border border-white/15 space-y-2">
+    <div class="flex items-center justify-between"><span class="text-[11px] font-bold text-theme-gradient">Gửi lời nhắn tới Cloudy Dont</span><button type="button" id="ai-close-quick-contact" class="text-[11px] text-slate-400 hover:text-white">Đóng</button></div>
+    <input id="ai-qc-name" type="text" required placeholder="Tên của bạn *" class="w-full px-3 py-2 rounded-lg bg-[#060913] border border-white/10 text-white" />
+    <input id="ai-qc-phone" type="text" required placeholder="SĐT / Zalo hoặc Email *" class="w-full px-3 py-2 rounded-lg bg-[#060913] border border-white/10 text-white" />
+    <input id="ai-qc-note" type="text" required placeholder="Nhu cầu (VD: Làm web bán hàng) *" class="w-full px-3 py-2 rounded-lg bg-[#060913] border border-white/10 text-white" />
+    <button id="ai-qc-submit" type="submit" class="w-full py-2.5 rounded-lg btn-primary-theme text-xs font-semibold">Gửi ngay</button>
+  </form>
+  <form id="ai-chat-form" class="p-3 border-t border-white/10 bg-[#070b15] flex items-center gap-2">
+    <input id="ai-chat-input" type="text" placeholder="Hỏi về dự án, kỹ thuật, báo giá..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
+    <button type="submit" class="px-3.5 py-2.5 rounded-xl btn-primary-theme text-xs font-semibold shrink-0">Gửi</button>
+  </form>
+</aside>
+
+<button id="back-top" type="button" class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-xl btn-outline-theme backdrop-blur flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300" aria-label="Lên đầu trang"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg></button>
+<div id="theme-pop-bd" class="theme-pop-bd"></div>
+<div id="theme-pop" class="theme-pop" role="dialog" aria-label="Màu sắc và chế độ 4 mùa" hidden>
+  <div class="flex items-center justify-between mb-3"><strong class="text-sm text-white flex items-center gap-2"><i data-ic="palette" class="w-4 h-4"></i>Giao diện</strong><button id="theme-pop-close" type="button" class="tp-x" aria-label="Đóng"><i data-ic="x" class="w-4 h-4"></i></button></div>
+  <div class="tp-label">Bảng màu</div>
+  <div class="grid grid-cols-4 gap-2 mb-4">
+    <button type="button" data-theme="cyan" class="swatch-btn tp-chip" style="--c:linear-gradient(135deg,#22d3ee,#3b82f6)"><i></i><span>Ocean</span></button>
+    <button type="button" data-theme="violet" class="swatch-btn tp-chip" style="--c:linear-gradient(135deg,#c4b5fd,#ec4899)"><i></i><span>Aurora</span></button>
+    <button type="button" data-theme="mint" class="swatch-btn tp-chip" style="--c:linear-gradient(135deg,#2dd4bf,#10b981)"><i></i><span>Emerald</span></button>
+    <button type="button" data-theme="amber" class="swatch-btn tp-chip" style="--c:linear-gradient(135deg,#fbbf24,#f97316)"><i></i><span>Sunset</span></button>
+  </div>
+  <div class="tp-label">Chế độ 4 mùa</div>
+  <div class="grid grid-cols-2 gap-2 mb-3">
+    <button type="button" data-season="spring" class="tp-season" style="--c:linear-gradient(135deg,#f9a8d4,#34d399)"><i data-ic="flower" class="w-4 h-4"></i><span>Xuân</span></button>
+    <button type="button" data-season="summer" class="tp-season" style="--c:linear-gradient(135deg,#fcd34d,#0ea5e9)"><i data-ic="sun" class="w-4 h-4"></i><span>Hạ</span></button>
+    <button type="button" data-season="autumn" class="tp-season" style="--c:linear-gradient(135deg,#fb923c,#b45309)"><i data-ic="leaf" class="w-4 h-4"></i><span>Thu</span></button>
+    <button type="button" data-season="winter" class="tp-season" style="--c:linear-gradient(135deg,#e0f2fe,#f43f5e)"><i data-ic="snow" class="w-4 h-4"></i><span>Đông · Noel</span></button>
+  </div>
+  <button type="button" data-season="off" class="tp-off">Tắt chế độ mùa (dùng bảng màu)</button>
+  <label class="tp-switch"><span><b>Hiệu ứng chuyển động</b><small>Cánh hoa, nắng, lá rơi, tuyết…</small></span><input id="fx-toggle" type="checkbox" checked /><i></i></label>
+</div>
+<div id="toast-container" class="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2.5 pointer-events-none w-[calc(100%-2rem)] max-w-sm"></div>
+
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script src="js/main.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+</body>
+</html>

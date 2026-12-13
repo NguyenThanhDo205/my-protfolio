@@ -1,0 +1,184 @@
+/* ==========================================================================
+   CHẾ ĐỘ DASHBOARD CHO TRANG CHỦ (index.html)
+   - Mặc định body.view-landing  => giao diện Landing Page cũ, KHÔNG thay đổi gì.
+   - body.view-dashboard         => bật Sidebar + Topbar + Tổng quan số liệu.
+   ========================================================================== */
+:root { --sb-w: 288px; }
+
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* ---------- Ẩn / hiện theo chế độ ---------- */
+body.view-landing #dash-sidebar,
+body.view-landing #dash-backdrop,
+body.view-landing #dash-open-btn,
+body.view-landing #dash-breadcrumb,
+body.view-landing #dash-overview,
+body.view-landing #dash-mobile-strip { display: none !important; }
+
+body.view-dashboard #nav-landing-links,
+body.view-dashboard #mobile-menu-btn,
+body.view-dashboard #mobile-menu,
+body.view-dashboard #nav-brand { display: none !important; }
+
+/* Khi Dashboard bật trên desktop: nhường chỗ cho sidebar */
+@media (min-width: 1024px) {
+  body.view-dashboard { padding-left: var(--sb-w); }
+  body.view-dashboard #site-header { left: var(--sb-w) !important; }
+  body.view-dashboard #back-top { left: calc(var(--sb-w) + 1rem) !important; }
+  body.view-dashboard #dash-open-btn { display: none !important; }
+}
+@media (max-width: 1023.98px) {
+  body.view-dashboard #nav-brand { display: flex !important; }
+}
+
+body.view-dashboard #site-header .hdr-row { justify-content: flex-start; gap: .5rem; }
+body.view-dashboard #nav-brand { margin-right: auto; }
+
+/* ---------- Bộ chuyển đổi 2 giao diện ---------- */
+.view-switch-pill {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+}
+.view-switch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px;
+  font-size: 11.5px; font-weight: 600; color: #94a3b8; white-space: nowrap;
+  transition: background .22s ease, color .22s ease, box-shadow .22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.view-switch-btn:hover { color: #fff; }
+.view-switch-btn.active { background: var(--gradient); color: #fff; box-shadow: 0 4px 14px -2px var(--glow); }
+.view-switch-btn svg { width: 14px; height: 14px; flex: none; }
+.view-toggle-m {
+  display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+  border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border-glass); color: #e2e8f0;
+  -webkit-tap-highlight-color: transparent;
+}
+.view-toggle-m svg { width: 18px; height: 18px; }
+
+/* ---------- Sidebar ---------- */
+.dash-sidebar {
+  position: fixed; top: 0; bottom: 0; left: 0; width: var(--sb-w); z-index: 52;
+  display: flex; flex-direction: column;
+  background: rgba(7, 11, 22, .92); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid rgba(255,255,255,.08); box-shadow: 12px 0 36px -12px rgba(0,0,0,.75);
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+  padding-top: env(safe-area-inset-top);
+}
+.dash-sidebar-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+.dash-sidebar-foot { padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); background: rgba(5,8,17,.7); display: grid; gap: 8px; }
+@media (max-width: 1023.98px) {
+  .dash-sidebar { z-index: 60; width: min(86vw, 320px); transform: translateX(-102%); }
+  body.sb-open .dash-sidebar { transform: translateX(0); }
+  #dash-backdrop { z-index: 59; }
+  body.sb-open { overflow: hidden; }
+}
+#dash-backdrop { position: fixed; inset: 0; background: rgba(2,4,10,.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+body.sb-open #dash-backdrop { opacity: 1; pointer-events: auto; }
+@media (min-width: 1024px) { #dash-backdrop { display: none !important; } }
+
+.sb-label { padding: 0 10px; margin-bottom: 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #64748b; font-family: 'JetBrains Mono', monospace; }
+.sb-link {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 500; color: #94a3b8; border: 1px solid transparent;
+  transition: color .25s, background .25s, transform .25s, border-color .25s, box-shadow .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-link svg { width: 17px; height: 17px; flex: none; }
+.sb-link:hover { color: #fff; background: rgba(255,255,255,.05); transform: translateX(3px); }
+.sb-link.active {
+  color: #fff; font-weight: 600; transform: none;
+  background: linear-gradient(90deg, rgba(var(--primary-rgb), .18), rgba(var(--secondary-rgb), .06));
+  border-color: rgba(var(--primary-rgb), .36); box-shadow: 0 6px 20px -8px var(--glow);
+}
+.sb-link.active::before { content: ''; position: absolute; left: -1px; top: 22%; bottom: 22%; width: 3px; border-radius: 99px; background: var(--gradient); }
+.sb-badge { margin-left: auto; padding: 1px 8px; border-radius: 8px; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+
+.sb-widget { border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); padding: 14px; }
+.sb-mini { border-radius: 12px; background: rgba(6,9,19,.8); border: 1px solid rgba(255,255,255,.05); padding: 10px; }
+.sb-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.09); overflow: hidden; }
+.sb-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--gradient); transition: width .8s cubic-bezier(.22,1,.36,1); }
+
+/* ---------- Breadcrumb + topbar ở chế độ Dashboard ---------- */
+#dash-breadcrumb { align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #94a3b8; }
+body.view-dashboard #dash-breadcrumb { display: none; }
+@media (min-width: 1024px) { body.view-dashboard #dash-breadcrumb { display: inline-flex; } }
+
+body.view-dashboard #nav-open-ai-btn { display: none !important; }
+@media (max-width: 1023.98px) { body.view-dashboard #hdr-swatches { display: none !important; } }
+@media (max-width: 639.98px) { body.view-dashboard #view-toggle { display: none !important; } }
+
+/* ---------- Dải thống kê mobile ---------- */
+#dash-mobile-strip { position: fixed; left: 0; right: 0; z-index: 49; background: rgba(5,8,17,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+@media (min-width: 1024px) { #dash-mobile-strip { display: none !important; } }
+
+/* ---------- Khối Tổng quan ---------- */
+#dash-overview { padding: 0 1rem; }
+body.view-dashboard #dash-overview { display: block; padding-top: 5.75rem; }
+@media (min-width: 640px) { body.view-dashboard #dash-overview { padding-top: 6.75rem; } #dash-overview { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (max-width: 1023.98px) { body.view-dashboard #dash-overview { padding-top: 7.9rem; } }
+@media (max-width: 639.98px) { body.view-dashboard #dash-overview { padding-top: 7.4rem; } }
+/* Khi Dashboard: hero không cần khoảng đệm trên quá lớn (đã có khối tổng quan) */
+body.view-dashboard #hero { padding-top: 2.5rem; }
+
+.kpi-card { padding: 18px; }
+.kpi-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: rgba(var(--primary-rgb), .14); border: 1px solid rgba(var(--primary-rgb), .3); }
+.kpi-value { font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.dash-bar-row { display: grid; grid-template-columns: minmax(88px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: 12px; }
+@media (max-width: 420px) { .dash-bar-row { grid-template-columns: 1fr auto; } .dash-bar-row .dash-bar-track { grid-column: 1 / -1; order: 3; } }
+.dash-bar-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.dash-bar-track > i { display: block; height: 100%; border-radius: inherit; background: var(--gradient); width: 0; transition: width 1s cubic-bezier(.22,1,.36,1); }
+.dash-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.dash-col .col-bar { width: 100%; max-width: 38px; border-radius: 8px 8px 3px 3px; background: var(--gradient); height: 0; transition: height 1s cubic-bezier(.22,1,.36,1); min-height: 4px; }
+.dash-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px; font-size: 11.5px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #e2e8f0; }
+.dash-chip b { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--primary-light); }
+.quick-act {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; text-align: left; width: 100%;
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); color: #e2e8f0; font-size: 13px; font-weight: 600;
+  transition: background .25s, border-color .25s, transform .25s; -webkit-tap-highlight-color: transparent;
+}
+.quick-act:hover { background: rgba(var(--primary-rgb), .12); border-color: var(--border-glass); transform: translateY(-2px); }
+.quick-act small { display: block; font-weight: 400; color: #94a3b8; font-size: 11px; margin-top: 1px; }
+
+/* Ở chế độ Dashboard, các khối nội dung dùng khoảng đệm gọn hơn */
+body.view-dashboard section.py-16 { padding-top: 3rem; padding-bottom: 3rem; }
+@media (min-width: 640px) { body.view-dashboard section.sm\:py-24 { padding-top: 4rem; padding-bottom: 4rem; } }
+body.view-dashboard section[id] { scroll-margin-top: 5.5rem; }
+body.view-dashboard #dash-overview { scroll-margin-top: 5.5rem; }
+
+@media (max-width: 1023.98px) {
+  body.view-dashboard section[id] { scroll-margin-top: 7.4rem; }
+}
+
+/* Nút AI nổi không che dải thống kê */
+@media (max-width: 639.98px) {
+  body.view-dashboard #back-top { bottom: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-bar-track > i, .dash-col .col-bar, .sb-bar > i { transition: none !important; }
+}
+#nav-landing-links a, #nav-open-ai-btn, #nav-login-btn { white-space: nowrap; }
+
+/* ===== v2: Mobile/Tablet = Dashboard gọn, bỏ phần trang trí ===== */
+@media (max-width: 1023.98px) {
+  body.view-dashboard .deco, body.view-dashboard #scroll-progress { display: none !important; }
+  body.view-dashboard #hero { padding-top: 7rem; padding-bottom: 2.5rem; }
+  body.view-dashboard #hero .grid { gap: 0; }
+  body.view-dashboard #hero p.text-slate-300 { display: none; }
+  body.view-dashboard #hero h1 { font-size: 1.75rem; }
+  body.view-dashboard .timeline-line, body.view-dashboard .timeline-dot { display: none; }
+  body.view-dashboard #timeline { padding-left: 0; }
+  body.view-dashboard #experience, body.view-dashboard #skills { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  body.view-dashboard #experience .reveal-up p.text-slate-400, body.view-dashboard #skills .text-center > p { display: none; }
+  body.view-dashboard #site-header .hdr-row { height: 3.75rem; }
+  #dash-sidebar .view-switch-pill, #dash-sidebar .view-switch-pill + * { }
+  #dash-sidebar [data-view] { display: none; }
+  #dash-sidebar .view-switch-pill { display: none; }
+  #dash-sidebar .sb-label + .view-switch-pill { display: none; }
+  #dash-open-btn { min-width: 44px; min-height: 44px; }
+  .sb-link, .quick-act { min-height: 46px; }
+  button, a.btn-primary-theme, a.btn-outline-theme { touch-action: manipulation; }
+  #hdr-swatches { display: none !important; }
+}
+.theme-open-btn-sm { min-width: 40px; }

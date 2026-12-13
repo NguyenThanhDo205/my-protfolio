@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ai cũng xem được dự án; chỉ email admin mới được thêm / sửa / xóa
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.token.email == 'nguyenthanhdo11b5@gmail.com';
+    }
+
+    // Danh mục dự án: ai cũng đọc được, chỉ admin được thêm / sửa / xóa
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.token.email == 'nguyenthanhdo11b5@gmail.com';
+    }
+
+    // Khách có thể gửi liên hệ mới; chỉ admin mới được đọc, cập nhật trạng thái hoặc xóa
+    match /inquiries/{docId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null
+                                  && request.auth.token.email == 'nguyenthanhdo11b5@gmail.com';
+    }
+  }
+}

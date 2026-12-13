@@ -1,0 +1,546 @@
+[
+  {
+    "id": 1,
+    "title": "Hệ sinh thái Webo.vn",
+    "subtitle": "Nền tảng giải pháp thiết kế web đa ngành & hệ thống multisite chuyên nghiệp",
+    "category": "ecosystem",
+    "cl": "Hệ sinh thái & SaaS",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "webo.vn",
+        "url": "https://webo.vn/"
+      }
+    ],
+    "summary": "Nền tảng cung cấp giải pháp thiết kế website trọn gói, kho giao diện đa lĩnh vực tối ưu chuẩn SEO, tốc độ tải siêu nhanh và kiến trúc dễ mở rộng cho doanh nghiệp.",
+    "challenge": "Cần xây dựng một nền tảng trung tâm vừa trình diễn trực quan hàng trăm mẫu giao diện đa ngành, vừa đảm bảo tốc độ tải trang nhanh và quy trình tư vấn tự động.",
+    "solution": "Phát triển kiến trúc WordPress Custom kết hợp hệ thống phân loại kho giao diện thông minh, tối ưu mã nguồn CSS/JS tinh gọn và chuẩn hóa Schema SEO toàn trang.",
+    "tech": [
+      "WordPress Custom",
+      "PHP 8",
+      "CSS Grid",
+      "JavaScript ES6+",
+      "Technical SEO"
+    ],
+    "metrics": [
+      {
+        "label": "Điểm PageSpeed",
+        "value": "98/100"
+      },
+      {
+        "label": "Kho giao diện",
+        "value": "200+ Mẫu"
+      },
+      {
+        "label": "Tốc độ tải",
+        "value": "< 0.9s"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 0,
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Vũng Tàu Trip — Cổng Du Lịch & Đặt Phòng",
+    "subtitle": "Cổng thông tin du lịch, đặt phòng & bộ lọc phân cấp đa tầng tùy chỉnh cho Vũng Tàu",
+    "category": "booking",
+    "cl": "Du lịch & Booking",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "vungtautrip.vn",
+        "url": "https://vungtautrip.vn/"
+      }
+    ],
+    "summary": "Nền tảng khám phá du lịch, đặt villa/homestay, tour và ẩm thực tại Vũng Tàu với hệ thống bộ lọc phân cấp đa tầng tùy chỉnh theo khu vực, tiện ích và ngân sách.",
+    "challenge": "Dữ liệu lưu trú, điểm tham quan và dịch vụ du lịch rất đa dạng; du khách cần bộ lọc kết hợp nhiều tiêu chí (gần biển, hồ bơi, sức chứa, mức giá) phản hồi tức thì.",
+    "solution": "Lập trình bộ lọc phân cấp đa tầng (Hierarchical Multi-level Filter) bằng Custom PHP/AJAX kết hợp giao diện thẻ trực quan, tối ưu trải nghiệm đặt phòng trên di động.",
+    "tech": [
+      "WordPress Custom",
+      "Hierarchical Filter",
+      "AJAX / PHP",
+      "Booking UI",
+      "Local SEO"
+    ],
+    "metrics": [
+      {
+        "label": "Bộ lọc đa tầng",
+        "value": "Real-time"
+      },
+      {
+        "label": "Tối ưu Mobile",
+        "value": "99/100"
+      },
+      {
+        "label": "Danh mục",
+        "value": "Đa phân cấp"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 1,
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Bookedin Vietnam — Nền Tảng Đặt Lịch Thông Minh",
+    "subtitle": "Giải pháp đặt lịch hẹn & quản lý booking trực tuyến tối ưu chuyển đổi",
+    "category": "booking",
+    "cl": "Du lịch & Booking",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "bookedin.vn",
+        "url": "https://bookedin.vn/"
+      }
+    ],
+    "summary": "Nền tảng hỗ trợ doanh nghiệp dịch vụ, spa, phòng khám và lưu trú quản lý lịch hẹn khách hàng trực tuyến 24/7, giảm sai sót và tự động hóa quy trình xác nhận.",
+    "challenge": "Khách đặt lịch qua tin nhắn rời rạc dễ chồng chéo khung giờ, thiếu nhắc lịch tự động và khó thống kê tỷ lệ lấp đầy.",
+    "solution": "Thiết kế luồng đặt lịch 3 bước siêu mượt, giao diện trực quan theo khung giờ trống thực tế và tích hợp thông báo tự động qua email/webhook.",
+    "tech": [
+      "Booking Architecture",
+      "Custom JS/CSS",
+      "WordPress / API",
+      "UX Flow Optimization"
+    ],
+    "metrics": [
+      {
+        "label": "Thao tác đặt lịch",
+        "value": "3 Bước"
+      },
+      {
+        "label": "Hoạt động",
+        "value": "24/7 Auto"
+      },
+      {
+        "label": "Giao diện UI",
+        "value": "Modern Clean"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 2,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 4,
+    "title": "Thuyền Nhiêu Lộc — Du Ngoạn Đường Thủy & Đặt Vé",
+    "subtitle": "Website dịch vụ du lịch thuyền trên kênh Nhiêu Lộc - Thị Nghè & đặt vé trực tuyến",
+    "category": "booking",
+    "cl": "Du lịch & Booking",
+    "year": "2024",
+    "urls": [
+      {
+        "label": "nhieulocboat.com",
+        "url": "https://nhieulocboat.com/"
+      }
+    ],
+    "summary": "Website giới thiệu hành trình khám phá Sài Gòn trên dòng kênh Nhiêu Lộc – Thị Nghè, tích hợp bảng giá tuyến thuyền, lịch khởi hành và đặt vé tour nhanh chóng.",
+    "challenge": "Cần truyền tải vẻ đẹp du lịch đường thủy đặc trưng của TP.HCM tới du khách trong nước và quốc tế với quy trình đặt vé đơn giản.",
+    "solution": "Xây dựng giao diện giàu hình ảnh, tích hợp form đặt vé chọn tuyến & khung giờ xuất bến tức thì, tối ưu hiển thị đa thiết bị.",
+    "tech": [
+      "WordPress",
+      "Flatsome Custom",
+      "Tour Booking Form",
+      "SEO Du Lịch",
+      "Responsive UI"
+    ],
+    "metrics": [
+      {
+        "label": "Tuyến du ngoạn",
+        "value": "Đa khung giờ"
+      },
+      {
+        "label": "Đặt vé online",
+        "value": "Tức thì"
+      },
+      {
+        "label": "Tương thích Mobile",
+        "value": "100%"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 3,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 5,
+    "title": "Giáo Dục Panna Edu Đà Nẵng",
+    "subtitle": "Website trung tâm giáo dục & đào tạo tại Đà Nẵng chuẩn SEO & thân thiện phụ huynh",
+    "category": "corporate",
+    "cl": "Doanh nghiệp & Giáo dục",
+    "year": "2024",
+    "urls": [
+      {
+        "label": "panna.edu.vn",
+        "url": "https://panna.edu.vn/"
+      }
+    ],
+    "summary": "Cổng thông tin đào tạo của Panna Edu tại Đà Nẵng: lộ trình học tập, đội ngũ giảng viên, tin tức giáo dục và đăng ký tư vấn khóa học.",
+    "challenge": "Phụ huynh và học viên cần tra cứu rõ chương trình đào tạo theo độ tuổi, lịch khai giảng và đăng ký kiểm tra đầu vào thuận tiện.",
+    "solution": "Thiết kế giao diện sáng sủa, phân cấp thông tin khoa học, tối ưu tốc độ tải và tích hợp biểu mẫu đăng ký tư vấn tự động.",
+    "tech": [
+      "WordPress",
+      "Elementor / Custom CSS",
+      "Education Schema",
+      "Lead Capture",
+      "Speed Opt"
+    ],
+    "metrics": [
+      {
+        "label": "Khu vực",
+        "value": "Đà Nẵng"
+      },
+      {
+        "label": "Chuẩn SEO Edu",
+        "value": "96/100"
+      },
+      {
+        "label": "Đăng ký tư vấn",
+        "value": "1-Click Form"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 4,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Taekwondo Thành Minh — Võ Đường & Đào Tạo",
+    "subtitle": "Trang thông tin võ đường, khóa học Taekwondo & quản lý lịch tập luyện",
+    "category": "corporate",
+    "cl": "Doanh nghiệp & Giáo dục",
+    "year": "2024",
+    "urls": [
+      {
+        "label": "taekwondothanhminh.vn",
+        "url": "https://taekwondothanhminh.vn/"
+      }
+    ],
+    "summary": "Website CLB Võ thuật Taekwondo Thành Minh: lịch tập các cơ sở, chương trình huấn luyện từ cơ bản đến nâng cao và tin tức giải đấu.",
+    "challenge": "Võ sinh và phụ huynh cần theo dõi lịch tập theo cấp đai, địa điểm cơ sở và đăng ký nhập học nhanh trên điện thoại.",
+    "solution": "Thiết kế giao diện mạnh mẽ, năng động đúng tinh thần võ đạo, tích hợp bảng lịch tập trực quan theo thứ/ca và biểu mẫu đăng ký tập thử.",
+    "tech": [
+      "WordPress",
+      "Custom Schedule Grid",
+      "Responsive Mobile UI",
+      "SEO Local"
+    ],
+    "metrics": [
+      {
+        "label": "Lịch tập",
+        "value": "Trực quan"
+      },
+      {
+        "label": "Đăng ký tập thử",
+        "value": "Online 24/7"
+      },
+      {
+        "label": "Hiển thị Mobile",
+        "value": "100%"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 5,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "title": "Webo Documentation — Hệ Thống Tài Liệu Kỹ Thuật",
+    "subtitle": "Cơ sở tri thức trực tuyến, hướng dẫn quản trị & quy trình vận hành web",
+    "category": "ecosystem",
+    "cl": "Hệ sinh thái & SaaS",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "doc.webo.vn",
+        "url": "https://doc.webo.vn/"
+      }
+    ],
+    "summary": "Cổng tài liệu hướng dẫn sử dụng, quản trị website, tối ưu SEO và xử lý kỹ thuật dành cho khách hàng và đội ngũ vận hành Webo.",
+    "challenge": "Khách hàng sau bàn giao cần hệ thống hướng dẫn trực quan, dễ tra cứu từng bước thay vì các file PDF rời rạc khó cập nhật.",
+    "solution": "Xây dựng cấu trúc Documentation 3 cột (cây danh mục trái, nội dung giữa, mục lục tự động phải) kèm thanh tìm kiếm tức thì.",
+    "tech": [
+      "Documentation UX",
+      "Instant Search",
+      "Table of Contents JS",
+      "Clean Typography"
+    ],
+    "metrics": [
+      {
+        "label": "Bố cục đọc",
+        "value": "3-Column Docs"
+      },
+      {
+        "label": "Tìm kiếm",
+        "value": "Instant AJAX"
+      },
+      {
+        "label": "Giảm ticket hỗ trợ",
+        "value": "-65%"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 6,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "title": "Mạng Lưới Site Tĩnh Đa Vùng Miền (HCM • Hà Nội • Huế)",
+    "subtitle": "3 landing page dịch vụ thiết kế web tối ưu tốc độ & Local SEO 3 miền",
+    "category": "static",
+    "cl": "Hệ thống Site Tĩnh",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "websitehcm.vn",
+        "url": "https://websitehcm.vn/"
+      },
+      {
+        "label": "websitehanoi.vn",
+        "url": "https://websitehanoi.vn/"
+      },
+      {
+        "label": "websitehue.vn",
+        "url": "https://websitehue.vn/"
+      }
+    ],
+    "summary": "Mạng lưới website tĩnh phục vụ TP.HCM, Hà Nội và Huế. Tối ưu tuyệt đối tốc độ tải trang, điểm SEO địa phương và tỷ lệ chuyển đổi.",
+    "challenge": "Cạnh tranh từ khóa thiết kế web tại các thành phố lớn đòi hỏi trang đích đạt Core Web Vitals gần như tuyệt đối và nội dung bản địa hóa sâu.",
+    "solution": "Kiến trúc mã nguồn tĩnh tinh gọn (Zero-bloat HTML/CSS/JS), triển khai đồng bộ trên CDN cho cả 3 tên miền với dữ liệu LocalBusiness chuẩn hóa.",
+    "tech": [
+      "Static Architecture",
+      "HTML5 / Tailwind / JS",
+      "Local SEO Schema",
+      "CDN Edge Cache"
+    ],
+    "metrics": [
+      {
+        "label": "Số lượng site",
+        "value": "3 Vùng miền"
+      },
+      {
+        "label": "Tốc độ tải",
+        "value": "0.4s - 0.6s"
+      },
+      {
+        "label": "Core Web Vitals",
+        "value": "99/100"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "3/3 Sites Live"
+      }
+    ],
+    "mk": 7,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "title": "Mitsubishi Ô tô 7 Stars — Showroom Chính Hãng",
+    "subtitle": "Website đại lý Mitsubishi tích hợp bảng giá xe, dự toán lăn bánh & đăng ký lái thử",
+    "category": "corporate",
+    "cl": "Doanh nghiệp & Giáo dục",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "mitsubishioto7stars.com",
+        "url": "https://mitsubishioto7stars.com/"
+      }
+    ],
+    "summary": "Cổng showroom Mitsubishi 7 Stars với danh mục các dòng xe (Xpander, Xforce, Triton, Attrage...), công cụ tính giá lăn bánh theo tỉnh/thành và đặt lịch lái thử.",
+    "challenge": "Khách mua xe quan tâm chi tiết giá lăn bánh theo phiên bản, khu vực đăng ký biển số và ước tính khoản trả góp hàng tháng.",
+    "solution": "Phát triển công cụ tính giá lăn bánh & trả góp tương tác thời gian thực bằng JavaScript, kết hợp giao diện trưng bày thông số sang trọng chuẩn hãng.",
+    "tech": [
+      "WordPress Custom",
+      "Loan & OTR Calculator JS",
+      "Automotive UI",
+      "Lead CRM Integration"
+    ],
+    "metrics": [
+      {
+        "label": "Giá lăn bánh",
+        "value": "Tự động 63 tỉnh"
+      },
+      {
+        "label": "Đăng ký lái thử",
+        "value": "Tối ưu chuyển đổi"
+      },
+      {
+        "label": "Danh mục xe",
+        "value": "Đầy đủ phiên bản"
+      },
+      {
+        "label": "Trạng thái",
+        "value": "Live Production"
+      }
+    ],
+    "mk": 8,
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": 10,
+    "title": "Webo Multisite Cloud — Quản Trị Tập Trung",
+    "subtitle": "Hệ thống khởi tạo & nhân bản website doanh nghiệp tự động trong vài phút",
+    "category": "ecosystem",
+    "cl": "Hệ sinh thái & SaaS",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "webo.vn",
+        "url": "https://webo.vn/"
+      }
+    ],
+    "summary": "Giải pháp tự động hóa triển khai website mẫu cho khách hàng doanh nghiệp vừa và nhỏ trên hạ tầng đồng bộ của Webo.",
+    "challenge": "Triển khai thủ công từng website tốn nhiều thời gian cấu hình plugin, bảo mật và tối ưu tốc độ ban đầu.",
+    "solution": "Xây dựng bộ preset cấu hình chuẩn hóa sẵn sàng nhân bản nhanh, tự động tối ưu cache và cấu trúc SEO ngay khi khởi tạo.",
+    "tech": [
+      "WordPress Multisite",
+      "Automated Provisioning",
+      "Nginx FastCGI Cache",
+      "PHP CLI"
+    ],
+    "metrics": [
+      {
+        "label": "Thời gian khởi tạo",
+        "value": "< 3 Phút"
+      },
+      {
+        "label": "Bảo mật & SSL",
+        "value": "Tự động"
+      },
+      {
+        "label": "Uptime",
+        "value": "99.9%"
+      },
+      {
+        "label": "Nền tảng",
+        "value": "Webo Core"
+      }
+    ],
+    "mk": 9,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 11,
+    "title": "WooCommerce VietQR Auto-Pay Plugin",
+    "subtitle": "Tạo mã QR chuyển khoản động & tự động xác nhận đơn hàng WooCommerce",
+    "category": "ecosystem",
+    "cl": "Hệ sinh thái & SaaS",
+    "year": "2024",
+    "urls": [
+      {
+        "label": "webo.vn",
+        "url": "https://webo.vn/"
+      }
+    ],
+    "summary": "Plugin tùy chỉnh sinh mã QR ngân hàng kèm đúng số tiền và mã đơn, tự động cập nhật trạng thái thanh toán ngay khi khách chuyển khoản.",
+    "challenge": "Khách nhập sai nội dung chuyển khoản hoặc chủ shop phải kiểm tra biến động số dư thủ công trước khi xác nhận đơn.",
+    "solution": "Tích hợp chuẩn VietQR kết hợp Webhook đối soát tức thì, tự động đổi trạng thái đơn sang \"Đã thanh toán\" sau 3-5 giây.",
+    "tech": [
+      "Custom WP Plugin",
+      "WooCommerce Hooks",
+      "VietQR API",
+      "REST Webhook"
+    ],
+    "metrics": [
+      {
+        "label": "Đối soát",
+        "value": "3 - 5 giây"
+      },
+      {
+        "label": "Sai sót nhập liệu",
+        "value": "0%"
+      },
+      {
+        "label": "Ngân hàng",
+        "value": "40+ Banks"
+      },
+      {
+        "label": "Tương thích",
+        "value": "WooCommerce 8+"
+      }
+    ],
+    "mk": 10,
+    "image": "",
+    "featured": false
+  },
+  {
+    "id": 12,
+    "title": "Local SEO Landing Kit — Bộ Giao Diện Tốc Độ Cao",
+    "subtitle": "Component UI chuẩn hóa cho chiến dịch quảng cáo & SEO địa phương",
+    "category": "static",
+    "cl": "Hệ thống Site Tĩnh",
+    "year": "2025",
+    "urls": [
+      {
+        "label": "websitehcm.vn",
+        "url": "https://websitehcm.vn/"
+      },
+      {
+        "label": "websitehanoi.vn",
+        "url": "https://websitehanoi.vn/"
+      }
+    ],
+    "summary": "Thư viện giao diện tĩnh dạng module giúp triển khai nhanh landing page dịch vụ theo từng tỉnh thành với điểm chất lượng Google Ads 10/10.",
+    "challenge": "Chiến dịch quảng cáo theo khu vực cần trang đích tải tức thì trên 4G và có cấu trúc CTA chuyển đổi cao.",
+    "solution": "Đóng gói block HTML/Tailwind/JS tối giản không phụ thuộc thư viện nặng, tích hợp nút gọi nhanh, Zalo và báo giá trực quan.",
+    "tech": [
+      "Tailwind CSS",
+      "Vanilla JS",
+      "Schema Markup",
+      "Zero-Bloat HTML5"
+    ],
+    "metrics": [
+      {
+        "label": "Dung lượng trang",
+        "value": "< 85 KB"
+      },
+      {
+        "label": "Speed Mobile",
+        "value": "99/100"
+      },
+      {
+        "label": "Tỷ lệ chuyển đổi",
+        "value": "+38%"
+      },
+      {
+        "label": "Triển khai",
+        "value": "Đa tỉnh thành"
+      }
+    ],
+    "mk": 11,
+    "image": "",
+    "featured": false
+  }
+]
